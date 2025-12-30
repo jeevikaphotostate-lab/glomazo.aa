@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Digital Seva CSC Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{margin:0;font-family:Arial;background:#eef2f7}
+.layout{display:flex;min-height:100vh}
+
+/* SIDEBAR */
+.sidebar{
+  width:240px;
+  background:#1e3c72;
+  color:#fff;
+  padding:20px;
+}
+.sidebar h2{text-align:center}
+.sidebar a{
+  display:block;
+  padding:12px;
+  color:#fff;
+  text-decoration:none;
+  border-radius:8px;
+  margin:6px 0;
+}
+.sidebar a:hover{background:#2a5298}
+
+/* MAIN */
+.main{flex:1;padding:30px}
+.header{
+  background:#fff;
+  padding:20px;
+  border-radius:14px;
+  box-shadow:0 6px 20px rgba(0,0,0,.1);
+  margin-bottom:30px;
+}
+
+/* CARDS */
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+.card{
+  background:#fff;
+  padding:20px;
+  border-radius:14px;
+  box-shadow:0 6px 20px rgba(0,0,0,.1);
+}
+.card h3{margin:0}
+.price{color:#1e3c72;font-weight:bold;margin:10px 0}
+button{
+  padding:10px 18px;
+  background:#1e3c72;
+  color:#fff;
+  border:none;
+  border-radius:30px;
+  cursor:pointer;
+}
+
+/* FORM */
+input,select{
+  width:100%;
+  padding:10px;
+  margin:8px 0;
+  border-radius:8px;
+  border:1px solid #ccc;
+}
+
+/* ADMIN */
+.hidden{display:none}
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px;border:1px solid #ddd}
+
+.whatsapp{
+  position:fixed;bottom:20px;right:20px;
+  background:#25D366;color:#fff;
+  padding:14px 20px;border-radius:50px;
+  text-decoration:none;font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <h2>CSC Portal</h2>
+  <a href="#">🏠 Dashboard</a>
+  <a href="#services">🧾 Services</a>
+  <a href="#apply">📝 Apply Online</a>
+  <a href="#payment">💳 Payment</a>
+  <a href="#admin">📊 Admin Panel</a>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<div class="header">
+  <h1>Welcome to Digital Seva Portal</h1>
+  <p>CSC-style Online Digital Services Dashboard</p>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+<h2>Services</h2>
+<div class="cards">
+  <div class="card">
+    <h3>Aadhar Services</h3>
+    <div class="price">₹50+</div>
+    <button>Apply</button>
+  </div>
+  <div class="card">
+    <h3>PAN Card</h3>
+    <div class="price">₹100+</div>
+    <button>Apply</button>
+  </div>
+  <div class="card">
+    <h3>Income Certificate</h3>
+    <div class="price">₹150+</div>
+    <button>Apply</button>
+  </div>
+  <div class="card">
+    <h3>Online Forms</h3>
+    <div class="price">₹50+</div>
+    <button>Apply</button>
+  </div>
+</div>
+</section>
+
+<br>
+
+<!-- APPLY FORM -->
+<section id="apply">
+<div class="card">
+<h2>Online Application Form</h2>
+<input id="name" placeholder="Applicant Name">
+<input id="mobile" placeholder="Mobile Number">
+<select id="service">
+  <option value="">Select Service</option>
+  <option>Aadhar</option>
+  <option>PAN</option>
+  <option>Income Certificate</option>
+</select>
+<button onclick="submitForm()">Submit</button>
+</div>
+</section>
+
+<br>
+
+<!-- PAYMENT -->
+<section id="payment">
+<div class="card">
+<h2>Online Payment</h2>
+<a href="upi://pay?pa=yourupi@bank&pn=DigitalSeva&am=199&cu=INR">
+<button>Pay ₹199 via UPI</button>
+</a>
+</div>
+</section>
+
+<br>
+
+<!-- ADMIN -->
+<section id="admin">
+<div class="card">
+<h2>Admin Login</h2>
+<input id="adminPass" type="password" placeholder="Password">
+<button onclick="adminLogin()">Login</button>
+</div>
+
+<div class="card hidden" id="adminPanel">
+<h3>Applications</h3>
+<table>
+<tr><th>Name</th><th>Mobile</th><th>Service</th></tr>
+<tbody id="data"></tbody>
+</table>
+</div>
+</section>
+
+</div>
+</div>
+
+<a class="whatsapp" href="https://wa.me/917027080269">WhatsApp</a>
+
+<script>
+let apps = JSON.parse(localStorage.getItem("apps")) || [];
+
+function submitForm(){
+  if(!name.value||!mobile.value||!service.value){
+    alert("Fill all details"); return;
+  }
+  apps.push({name:name.value,mobile:mobile.value,service:service.value});
+  localStorage.setItem("apps",JSON.stringify(apps));
+  alert("Application Submitted");
+}
+
+function adminLogin(){
+  if(adminPass.value==="1234"){
+    document.getElementById("adminPanel").classList.remove("hidden");
+    loadData();
+  }else alert("Wrong Password");
+}
+
+function loadData(){
+  data.innerHTML="";
+  apps.forEach(a=>{
+    data.innerHTML+=`<tr><td>${a.name}</td><td>${a.mobile}</td><td>${a.service}</td></tr>`;
+  });
+}
+</script>
+
+</body>
+</html>
